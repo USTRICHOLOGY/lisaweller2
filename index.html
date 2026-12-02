@@ -129,11 +129,13 @@ body{margin:0;background:var(--wt-ivory)}
 .wt-hero__lead{max-width:31ch;margin-top:clamp(22px,2.6vw,36px);font-size:clamp(1.1875rem,1.6vw,1.375rem);line-height:1.45;color:var(--wt-tagline)}
 .wt-hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:clamp(24px,2.8vw,38px)}
 .wt-hero__place{margin-top:16px}
-/* The photograph has no shape and no frame. It fills the right of the opening from top to bottom, runs off the
-   edge of the page, and on its left it melts into the ivory. No colour work has been done to it. */
-.wt-hero__portrait{position:absolute;inset:0 0 0 auto;width:min(46vw,860px);margin:0;overflow:hidden}
-/* a touch wider than its space, so her shoulder runs off the edge of the page */
-.wt-hero__portrait img{width:104%;max-width:none;height:100%;object-fit:cover;object-position:50% 4%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+/* The photograph has no shape and no frame. It stands the full height of the opening and keeps its own
+   proportions, so the whole headshot is always in view, from the top of her head to her shoulders, whatever
+   the shape of the window. Its right edge sits on the right edge of the page's content. On its left it melts
+   into the ivory, and on a wide screen, where there is page beyond it, on its right as well. No colour work
+   has been done to it. */
+.wt-hero__portrait{--wt-fade:clamp(0px,calc((100vw - var(--wt-max))*999),15%);position:absolute;top:0;height:100%;right:max(0px,calc((100vw - var(--wt-max))/2));aspect-ratio:1128 / 1394;max-width:46vw;margin:0;overflow:hidden}
+.wt-hero__portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 calc(100% - var(--wt-fade)),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 20%,#000 calc(100% - var(--wt-fade)),transparent 100%)}
 
 /* ---------- Sections ---------- */
 .wt-section{position:relative;padding-block:var(--wt-section);scroll-margin-top:var(--wt-bar-h)}
@@ -273,7 +275,7 @@ body{margin:0;background:var(--wt-ivory)}
   .wt-hero__inner{grid-template-columns:1fr}
   .wt-hero__text{grid-column:1}
   /* on a phone the photograph follows the words, edge to edge, and melts into the page at its top */
-  .wt-hero__portrait{position:static;order:2;width:100%;margin-top:30px}
+  .wt-hero__portrait{position:static;order:2;width:100%;height:auto;max-width:none;aspect-ratio:auto;margin-top:30px}
   .wt-hero__portrait img{height:auto;aspect-ratio:4 / 5;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%);mask-image:linear-gradient(180deg,transparent 0,#000 7%)}
   .wt-hero__title{font-size:clamp(3rem,14.5vw,5.5rem)}
   .wt-appts,.wt-contact{grid-template-columns:1fr}
