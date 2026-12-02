@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weller Trichology</title>
+<meta name="description" content="Hair and scalp assessments with Lisa Weller, inside Twirl Salon in San Antonio, Texas. The Weller Way: five collaborative steps to hair wellness.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&amp;family=Jost:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* ==========================================================================
+   WELLER TRICHOLOGY, one-page site, fourth direction
+   Built from Brand Guidelines, Edition 1 (November 2026), on Lisa's own layout.
+   Every class is prefixed wt- and scoped under .wt, so this block can sit
+   inside a Shopify theme without touching the theme's own styles.
+   ========================================================================== */
+:root{
+  /* The idea: Lisa's page, set in the brand, and told in large type. Each part of the page is
+     one thought, centred, with room around it. Words arrive out of a blur as you scroll to them,
+     the way a scope comes into focus. The Weller Way is the one dark passage: five lines, each
+     as large as a headline. No panels, no frames, no rules around the words. Two typefaces,
+     both upright. */
+  --wt-ivory:#F4EEE2;      /* ground */
+  --wt-sand:#EBE2D3;       /* alternate bands */
+  --wt-paper:#FFFDFA;      /* bar, step panels, footer */
+  --wt-ink:#14130F;        /* wordmark and body text */
+  --wt-tagline:#5F4A32;    /* secondary text, and the buttons */
+  --wt-evening:#2F241C;    /* the one dark band, where you book */
+  --wt-copper:#794E28;     /* links and small labels on ivory */
+  --wt-bronze:#BE9D7B;     /* links and small labels on the dark band */
+  --wt-champagne:#D8C7A9;  /* body text on the dark band */
+  --wt-hairline:#C9BEAD;   /* fine rules */
+  --wt-display:"Cormorant Garamond","Cormorant",Garamond,"Times New Roman",serif;
+  --wt-body:"Jost","Century Gothic","Avenir Next",Avenir,"Helvetica Neue",Arial,sans-serif;
+  --wt-max:1368px;
+  --wt-gutter:clamp(20px,5vw,64px);
+  --wt-section:clamp(72px,9vw,128px);
+  --wt-bar-h:76px;
+  color-scheme:light;
+}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html:has(dialog[open]){overflow:hidden}
+body{margin:0;background:var(--wt-ivory)}
+
+/* ---------- Base ---------- */
+.wt{position:relative;overflow-x:clip;font-family:var(--wt-body);font-size:1.0625rem;font-weight:400;line-height:1.65;color:var(--wt-ink);background:var(--wt-ivory);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+:where(.wt) *,:where(.wt) *::before,:where(.wt) *::after{box-sizing:border-box}
+:where(.wt) :is(h1,h2,h3,p,ul,ol,dl,dd,figure){margin:0}
+:where(.wt) :is(ul,ol){padding:0;list-style:none}
+:where(.wt) :is(img,svg,canvas){display:block;max-width:100%}
+:where(.wt) a{color:inherit}
+:where(.wt) button{font:inherit;color:inherit;background:none;border:0;padding:0;border-radius:0;cursor:pointer}
+:where(.wt) :is(input,select,textarea){font:inherit;color:inherit;border-radius:0}
+.wt ::selection{background:var(--wt-champagne);color:var(--wt-ink)}
+:where(.wt) p{text-wrap:pretty}
+.wt :focus-visible{outline:2px solid var(--wt-copper);outline-offset:3px}
+.wt-book :focus-visible{outline-color:var(--wt-bronze)}
+.wt [tabindex="-1"]:focus{outline:none}
+.wt-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.wt-skip{position:absolute;left:-9999px;top:16px;z-index:100;padding:12px 18px;background:var(--wt-ink);color:var(--wt-ivory);text-decoration:none}
+.wt-skip:focus{left:16px}
+.wt-defs{position:absolute;width:0;height:0;overflow:hidden}
+
+.wt-wrap{max-width:var(--wt-max);margin-inline:auto;padding-inline:var(--wt-gutter)}
+
+/* ---------- Type: one serif for headings, one sans for everything else, both upright ---------- */
+.wt-display{font-family:var(--wt-display);font-weight:500;line-height:1.02;letter-spacing:-.012em;text-wrap:balance}
+.wt-xl{font-size:clamp(2.5rem,5.2vw,4.5rem)}
+.wt-lg{font-size:clamp(2.125rem,3.8vw,3.25rem)}
+.wt-label{font-size:.75rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.5;color:var(--wt-copper)}
+.wt-muted{color:var(--wt-tagline)}
+.wt-fine{font-size:.9375rem;line-height:1.55;color:var(--wt-tagline)}
+.wt-center{text-align:center}
+
+/* ---------- Buttons and links ---------- */
+/* Buttons: a soft capsule in the brand brown. Under the cursor a highlight appears and follows it across the button. */
+.wt-btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 32px;border:0;border-radius:999px;font-family:var(--wt-body);font-size:1rem;font-weight:500;letter-spacing:.02em;line-height:1.2;text-decoration:none;white-space:nowrap;cursor:pointer;transition:transform .2s ease-out}
+.wt-btn::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:0;transition:opacity .35s}
+.wt-btn:focus-visible::after,.wt-btn:active::after{opacity:1}
+.wt-btn:active{transform:scale(.975)}
+@media (hover:hover){
+  .wt-btn:hover::after{opacity:1}
+}
+.wt-btn--primary{background:var(--wt-tagline);color:var(--wt-ivory)}
+.wt-btn--primary::after{background:radial-gradient(170px 74px at var(--wt-mx,50%) 24%,rgba(226,200,164,.5),rgba(190,157,123,.26) 46%,transparent 86%)}
+.wt-btn--ivory{background:var(--wt-ivory);color:var(--wt-ink)}
+.wt-btn--ivory::after{background:radial-gradient(150px 70px at var(--wt-mx,50%) 24%,rgba(255,253,250,.95),rgba(255,253,250,.3) 34%,transparent 62%),linear-gradient(var(--wt-champagne),var(--wt-champagne))}
+.wt-btn--soft{background:rgba(95,74,50,.13);color:var(--wt-ink)}
+.wt-btn--soft::after{background:radial-gradient(150px 70px at var(--wt-mx,50%) 24%,rgba(255,253,250,.9),rgba(255,253,250,.3) 46%,transparent 84%)}
+.wt-btn--sm{min-height:44px;padding:0 24px;font-size:.9375rem}
+.wt-btn--block{width:100%}
+/* Text links: a fine rule that a darker line draws over on hover */
+.wt-link{display:inline-flex;align-items:center;min-height:44px;font-size:1rem;font-weight:500;letter-spacing:.02em;color:var(--wt-copper);text-decoration:none;white-space:nowrap;background:linear-gradient(currentColor,currentColor) no-repeat 0 calc(50% + 13px)/0 1.5px,linear-gradient(var(--wt-hairline),var(--wt-hairline)) no-repeat 0 calc(50% + 13px)/100% 1px;transition:background-size .45s cubic-bezier(.22,.7,.2,1)}
+.wt-link:hover,.wt-link:focus-visible{background-size:100% 1.5px,100% 1px}
+.wt-link--light{color:var(--wt-champagne);background-image:linear-gradient(currentColor,currentColor),linear-gradient(rgba(216,199,169,.42),rgba(216,199,169,.42))}
+.wt-navlink{display:inline-flex;align-items:center;min-height:44px;font-family:var(--wt-body);font-weight:400;font-size:1rem;letter-spacing:.01em;line-height:1;text-decoration:none;white-space:nowrap;color:var(--wt-ink);background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 calc(50% + 13px);background-size:0 1px;transition:background-size .35s cubic-bezier(.2,.7,.1,1),color .2s}
+.wt-navlink:hover{background-size:100% 1px}
+
+/* ---------- Bar: the mark and the wordmark, the three places on the page, and one way to book ---------- */
+.wt-bar{position:sticky;top:0;z-index:30;background:var(--wt-paper)}
+.wt-bar__inner{max-width:var(--wt-max);margin-inline:auto;padding-inline:var(--wt-gutter);height:var(--wt-bar-h);display:flex;align-items:center;gap:clamp(16px,2.4vw,36px)}
+.wt-bar__brand{display:flex;align-items:center;gap:14px;min-height:44px;margin-right:auto;text-decoration:none}
+.wt-bar__mark{width:60px;height:auto}
+.wt-bar__word{width:132px;height:auto}
+.wt-bar__links{display:flex;gap:inherit}
+.wt-bar__menu{display:none;min-width:44px;justify-content:center}
+.wt-bar__book{display:none}
+
+/* ---------- Motion: text comes into focus as it is scrolled into view ---------- */
+/* .wt-motion is set by the script only when motion is welcome, so without it everything is simply there */
+.wt-motion [data-reveal]{opacity:0;filter:blur(14px);transform:translateY(22px);transition:opacity .9s ease-out,filter 1.15s ease-out,transform 1.15s cubic-bezier(.2,.7,.1,1);transition-delay:var(--wt-d,0ms)}
+.wt-motion [data-reveal="image"]{filter:blur(20px);transform:scale(1.035)}
+.wt-motion [data-reveal].is-in{opacity:1;filter:none;transform:none}
+/* headings and statements arrive a word at a time */
+.wt-w{display:inline-block}
+.wt-nb{white-space:nowrap}
+.wt-motion:not(.wt-split) [data-words]{opacity:0}
+.wt-motion [data-words] .wt-w{opacity:0;filter:blur(12px);transform:translateY(.2em);transition:opacity .8s ease-out,filter 1s ease-out,transform 1s cubic-bezier(.2,.7,.1,1);transition-delay:calc(var(--wt-d,0ms) + var(--wt-i,0)*var(--wt-step,70ms))}
+.wt-motion [data-words].is-in .wt-w{opacity:1;filter:none;transform:none}
+
+/* ---------- Opening: three lines on the left, Lisa on the right ---------- */
+.wt-hero{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:clamp(540px,76vh,820px);padding-block:clamp(44px,4.8vw,72px);overflow:hidden}
+.wt-hero__inner{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:center}
+.wt-hero__text{grid-column:1 / span 7;display:grid;justify-items:start}
+.wt-hero__title{margin-top:clamp(14px,1.6vw,22px);font-family:var(--wt-display);font-weight:500;font-size:clamp(3rem,7vw,6.5rem);line-height:1;letter-spacing:-.016em}
+.wt-hero__title .wt-row{display:block}
+.wt-hero__lead{max-width:31ch;margin-top:clamp(22px,2.6vw,36px);font-size:clamp(1.1875rem,1.6vw,1.375rem);line-height:1.45;color:var(--wt-tagline)}
+.wt-hero__actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px 28px;margin-top:clamp(24px,2.8vw,38px)}
+.wt-hero__place{margin-top:16px}
+/* The photograph has no shape and no frame. It fills the right of the opening from top to bottom, runs off the
+   edge of the page, and on its left it melts into the ivory. No colour work has been done to it. */
+.wt-hero__portrait{position:absolute;inset:0 0 0 auto;width:min(46vw,860px);margin:0;overflow:hidden}
+/* a touch wider than its space, so her shoulder runs off the edge of the page */
+.wt-hero__portrait img{width:104%;max-width:none;height:100%;object-fit:cover;object-position:50% 4%;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 26%);mask-image:linear-gradient(90deg,transparent 0,#000 26%)}
+
+/* ---------- Sections ---------- */
+.wt-section{position:relative;padding-block:var(--wt-section);scroll-margin-top:var(--wt-bar-h)}
+.wt-band{background:var(--wt-sand)}
+
+/* What a trichologist does: the question, small, and Lisa's answer, large */
+.wt-what{padding-block:clamp(80px,10vw,152px);text-align:center}
+.wt-what__q{font-size:.8125rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.6;color:var(--wt-copper)}
+.wt-what__text{max-width:21.5em;margin:clamp(22px,2.6vw,36px) auto 0;font-family:var(--wt-display);font-weight:500;font-size:clamp(1.625rem,3vw,2.75rem);line-height:1.24;letter-spacing:-.008em}
+
+/* The Weller Way: the one dark passage. The five steps stand side by side, so all of them are seen at once. */
+.wt-way{padding-block:clamp(88px,11vw,168px);background:var(--wt-evening);color:var(--wt-ivory);text-align:center}
+.wt-way__next{margin-top:clamp(64px,8vw,120px)}
+.wt-way :focus-visible{outline-color:var(--wt-bronze)}
+.wt-way__sub{margin-top:16px;font-size:clamp(1.0625rem,1.4vw,1.25rem);color:var(--wt-champagne)}
+.wt-steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));column-gap:clamp(14px,2.4vw,40px);margin-top:clamp(56px,6.6vw,100px)}
+.wt-steps li{display:grid;justify-items:center;align-content:start;row-gap:clamp(12px,1.4vw,20px)}
+.wt-steps__num{font-family:var(--wt-display);font-weight:500;font-size:clamp(2.5rem,3.8vw,3.5rem);line-height:1;color:var(--wt-bronze);font-variant-numeric:lining-nums}
+.wt-steps h3{font-family:var(--wt-display);font-weight:500;font-size:clamp(1.5rem,2.25vw,2.25rem);line-height:1.1;letter-spacing:-.006em}
+.wt-steps p{font-size:.9375rem;line-height:1.7;color:var(--wt-champagne)}
+.wt-steps a{display:inline-block;padding-block:10px;margin-block:-10px;color:var(--wt-ivory);text-decoration:underline;text-decoration-color:rgba(190,157,123,.8);text-decoration-thickness:1px;text-underline-offset:5px}
+.wt-steps a:hover{text-decoration-color:currentColor}
+
+/* Meet Lisa: her letter in one column, with her own saying set large part way through */
+.wt-about{text-align:center}
+.wt-about__role{margin-top:20px;line-height:1.6;color:var(--wt-tagline)}
+.wt-about__letter{display:grid;gap:1.25em;max-width:62ch;margin-inline:auto;text-align:left;line-height:1.75}
+.wt-about__head + .wt-about__letter{margin-top:clamp(40px,5vw,72px)}
+.wt-about__lede{font-family:var(--wt-display);font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.32}
+.wt-about__quote{max-width:13em;margin:clamp(56px,7.4vw,112px) auto;font-family:var(--wt-display);font-weight:500;font-size:clamp(2.25rem,5.6vw,5rem);line-height:1.04;letter-spacing:-.014em;color:var(--wt-copper);text-wrap:balance}
+.wt-about__sign{margin-top:14px;font-family:var(--wt-display);font-size:clamp(2rem,3vw,2.75rem);line-height:1.05}
+.wt-about__more{margin-top:6px;color:var(--wt-tagline)}
+.wt-about__more a{display:inline-block;padding-block:10px;margin-block:-10px;color:var(--wt-copper);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.wt-about__more a:hover{color:var(--wt-ink)}
+
+/* Book: two ways to start, then the three appointments side by side */
+.wt-book{position:relative;padding-block:var(--wt-section);scroll-margin-top:var(--wt-bar-h);background:var(--wt-sand);text-align:center}
+.wt-book :focus-visible{outline-color:var(--wt-copper)}
+.wt-book__intro{max-width:36ch;margin:18px auto 0;font-size:clamp(1.0625rem,1.4vw,1.25rem);color:var(--wt-tagline)}
+.wt-book__actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:30px}
+.wt-appts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);row-gap:48px;margin-top:clamp(60px,7.4vw,112px)}
+.wt-appts li{display:grid;justify-items:center;align-content:start;row-gap:10px}
+.wt-appts h3{font-family:var(--wt-display);font-weight:500;font-size:clamp(1.625rem,2.4vw,2.25rem);line-height:1.08;text-wrap:balance}
+.wt-appts p{max-width:32ch;line-height:1.6;color:var(--wt-tagline)}
+.wt-contact{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(24px,4vw,64px);row-gap:26px;margin-top:clamp(60px,7.4vw,104px)}
+.wt-contact dt{font-size:.75rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;color:var(--wt-copper)}
+.wt-contact dd{margin-top:6px}
+.wt-contact__go{margin-top:4px;font-size:.9375rem}
+.wt-contact .wt-contact__go a{padding-block:11px;margin-block:-11px}
+.wt-contact a{display:inline-block;padding-block:9px;margin-block:-9px;color:inherit;text-decoration:underline;text-decoration-color:rgba(121,78,40,.5);text-decoration-thickness:1px;text-underline-offset:4px}
+.wt-contact a:hover{color:var(--wt-copper);text-decoration-color:currentColor}
+
+/* Shop: five products on one shelf */
+.wt-shop__head{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-bottom:clamp(40px,5vw,72px)}
+.wt-shop__head h2{grid-column:1 / span 7}
+.wt-shop__head p{grid-column:9 / span 4}
+/* the pictures are all one height, so the line under them stays level however long a name runs */
+.wt-shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:start}
+.wt-shelf__item{display:grid;justify-items:center;min-width:0}
+.wt-shelf__art{display:block;width:min(100%,236px);transform-origin:50% 100%;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.wt-shelf__art :is(svg,img){width:100%;height:auto}
+.wt-shelf__art img{aspect-ratio:240/252;object-fit:contain;object-position:50% 100%}
+.wt-shelf__item[aria-selected="true"] .wt-shelf__art{transform:scale(1.07)}
+.wt-shelf__item:hover .wt-shelf__label{color:var(--wt-ink)}
+.wt-shelf__label{position:relative;display:block;width:100%;min-height:calc(17px + 2.4rem);padding:16px 6px 0;line-height:1.6;border-top:1px solid var(--wt-hairline);text-align:center;font-size:.75rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--wt-tagline);transition:color .3s}
+.wt-shelf__label::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--wt-ink);transform:scaleX(0);transition:transform .45s cubic-bezier(.2,.7,.1,1)}
+.wt-shelf__item[aria-selected="true"] .wt-shelf__label{color:var(--wt-ink)}
+.wt-shelf__item[aria-selected="true"] .wt-shelf__label::before{transform:scaleX(1)}
+/* keyboard focus shows on the line and the name, not as a box around the product */
+.wt-shelf__item:focus-visible{outline:none}
+.wt-shelf__item:focus-visible .wt-shelf__label{color:var(--wt-copper)}
+.wt-shelf__item:focus-visible .wt-shelf__label::before{background:var(--wt-copper)}
+.wt-pick{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;row-gap:24px;align-items:start;padding-top:clamp(36px,4.4vw,64px);transition:opacity .2s}
+.wt-pick.is-swapping{opacity:0}
+.wt-pick__name{grid-column:1 / span 5;display:grid;gap:10px}
+.wt-pick__name h3{font-family:var(--wt-display);font-weight:500;font-size:clamp(2.5rem,4.6vw,4.25rem);line-height:.98;letter-spacing:-.012em}
+.wt-pick__meta{font-size:1.125rem}
+.wt-pick__text{grid-column:6 / span 4;display:grid;gap:14px}
+.wt-pick__use{padding-top:14px;border-top:1px solid var(--wt-hairline);color:var(--wt-tagline)}
+.wt-pick__buy{grid-column:10 / span 3;display:grid;gap:12px}
+.wt-stepper{display:inline-flex;align-items:center;justify-self:start;padding:3px;border:1px solid var(--wt-tagline);border-radius:999px}
+.wt-stepper button{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;font-size:1.125rem;line-height:1;transition:background-color .25s,color .25s}
+.wt-stepper button:hover{background:var(--wt-ink);color:var(--wt-ivory)}
+.wt-stepper output{min-width:32px;text-align:center;font-variant-numeric:tabular-nums}
+.wt-note{padding:14px 16px;border:1px solid var(--wt-hairline);font-size:.9375rem;line-height:1.55;color:var(--wt-tagline)}
+.wt-note.is-active{border-color:var(--wt-tagline);color:var(--wt-ink)}
+
+/* Footer: where to follow along, then the mark and the wordmark, large */
+.wt-footer{padding-block:clamp(64px,7vw,96px) 36px;background:var(--wt-paper)}
+.wt-footer__social a{display:inline-flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:0 .5em;min-height:44px;font-size:1.0625rem;font-weight:500;color:var(--wt-copper);text-decoration:none}
+.wt-footer__social a span{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.wt-footer__social a:hover{color:var(--wt-ink)}
+.wt-footer__line{max-width:58ch;margin:6px auto 0;color:var(--wt-tagline);text-wrap:balance}
+/* the mark and the wordmark side by side, centred: the mark stands about one and a half times the height of the wordmark */
+.wt-footer__brand{--wt-word:clamp(190px,42vw,560px);display:flex;align-items:center;justify-content:center;gap:calc(var(--wt-word)*.085);margin-top:clamp(64px,8vw,112px)}
+.wt-footer__mark{width:calc(var(--wt-word)*.5);height:auto}
+.wt-footer__word{width:var(--wt-word);height:auto}
+.wt-footer__row{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:10px 40px;margin-top:clamp(64px,8vw,112px)}
+.wt-footer__nav{display:flex;flex-wrap:wrap;gap:0 28px}
+.wt-footer__policies{display:flex;flex-wrap:wrap;gap:0 24px}
+.wt-footer__policies[hidden]{display:none}
+.wt-footer__fine{max-width:62ch;padding-top:14px;font-size:.875rem;line-height:1.6;color:var(--wt-tagline)}
+
+/* ---------- Dialogs: bag and menu ---------- */
+.wt dialog{padding:0;border:0;border-radius:0;color:var(--wt-ink)}
+.wt dialog::backdrop{background:rgba(16,8,2,.58)}
+.wt-drawer{position:fixed;inset:0 0 0 auto;margin:0;width:min(460px,100vw);max-width:100vw;height:100dvh;max-height:100dvh;background:var(--wt-ivory)}
+.wt-drawer[open]{display:flex;flex-direction:column;animation:wt-in-right .35s cubic-bezier(.2,.7,.1,1)}
+.wt-drawer__head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 28px;border-bottom:1px solid var(--wt-hairline)}
+.wt-drawer__title{font-family:var(--wt-display);font-weight:500;font-size:2rem;line-height:1.1}
+.wt-drawer__body{flex:1;overflow-y:auto;padding:4px 28px 24px}
+.wt-drawer__foot{display:grid;gap:14px;padding:22px 28px 28px;border-top:1px solid var(--wt-hairline)}
+.wt-drawer__foot:empty{display:none}
+.wt-bag__empty{display:grid;gap:10px;justify-items:start;padding-top:28px}
+.wt-line-item{display:grid;grid-template-columns:76px minmax(0,1fr);gap:16px;align-items:start;padding-block:20px;border-bottom:1px solid var(--wt-hairline)}
+.wt-line-item__thumb{aspect-ratio:4/5;background:var(--wt-paper)}
+.wt-line-item__thumb :is(svg,img){width:100%;height:100%;object-fit:cover}
+.wt-line-item__thumb img{padding:8px 6px;object-fit:contain}
+.wt-line-item__info{display:grid;gap:4px;justify-items:start}
+.wt-line-item__name{font-family:var(--wt-display);font-weight:600;font-size:1.375rem;line-height:1.1}
+.wt-line-item__meta{font-size:.875rem;color:var(--wt-tagline)}
+.wt-line-item__row{display:flex;flex-wrap:wrap;align-items:center;gap:4px 18px;margin-top:8px}
+.wt-menu__list li{border-bottom:1px solid var(--wt-hairline)}
+.wt-menu__list :is(a,button){display:block;width:100%;text-align:left;padding-block:16px;font-family:var(--wt-display);font-weight:500;font-size:2.25rem;line-height:1.1;text-decoration:none}
+.wt-menu__list :is(a,button):hover{color:var(--wt-copper)}
+@keyframes wt-in-right{from{transform:translateX(32px);opacity:0}to{transform:none;opacity:1}}
+
+/* ---------- Narrower screens ---------- */
+@media (max-width:899px){
+  .wt{--wt-bar-h:66px}
+  .wt-bar__links,.wt-bar__cta{display:none}
+  .wt-bar__menu,.wt-bar__book{display:inline-flex}
+  .wt-bar__mark{width:48px}
+  .wt-bar__word{width:112px}
+  .wt-bar__brand{gap:10px}
+  .wt-hero{min-height:0;padding-top:36px;padding-bottom:0}
+  .wt-hero__inner{grid-template-columns:1fr}
+  .wt-hero__text{grid-column:1}
+  /* on a phone the photograph follows the words, edge to edge, and melts into the page at its top */
+  .wt-hero__portrait{position:static;order:2;width:100%;margin-top:30px}
+  .wt-hero__portrait img{height:auto;aspect-ratio:4 / 5;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%);mask-image:linear-gradient(180deg,transparent 0,#000 7%)}
+  .wt-hero__title{font-size:clamp(3rem,14.5vw,5.5rem)}
+  .wt-appts,.wt-contact{grid-template-columns:1fr}
+  /* on a phone the five steps become one short list, still seen in a single look */
+  .wt-steps{grid-template-columns:1fr;row-gap:18px;width:fit-content;max-width:100%;margin-inline:auto;text-align:left}
+  .wt-steps li{grid-template-columns:2.75rem minmax(0,1fr);justify-items:start;align-items:baseline;column-gap:4px;row-gap:0}
+  .wt-steps__num{font-size:1.375rem}
+  .wt-steps h3{font-size:1.75rem}
+  .wt-steps h3 br{display:none}
+  .wt-steps p{grid-column:2;margin-top:4px}
+  .wt-shop__head{grid-template-columns:1fr;row-gap:20px}
+  .wt-shop__head h2,.wt-shop__head p{grid-column:1}
+  .wt-pick{grid-template-columns:1fr}
+  .wt-pick__name,.wt-pick__text,.wt-pick__buy{grid-column:1}
+  .wt-pick__buy{max-width:340px}
+}
+@media (max-width:699px){
+  .wt-shelf{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--wt-gutter)*-1);padding-inline:var(--wt-gutter)}
+  .wt-shelf::-webkit-scrollbar{display:none}
+  .wt-shelf__item{scroll-snap-align:center}
+}
+@media (max-width:559px){
+  .wt{--wt-section:68px}
+  /* on a phone the bar keeps the one thing people come for; the bag moves into the menu */
+  .wt-bar__bag{display:none}
+  .wt-hero__actions .wt-btn{width:100%}
+  .wt-book__actions .wt-btn{flex:1 1 150px}
+  .wt-drawer__head,.wt-drawer__body,.wt-drawer__foot{padding-inline:20px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .wt *,.wt *::before,.wt *::after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<div class="wt" id="top">
+  <script>
+  /* Motion is on only where it is welcome. If the main script never runs, everything is shown after a moment. */
+  (function () {
+    var top = document.getElementById('top');
+    var calm = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (calm || !('IntersectionObserver' in window)) return;
+    top.classList.add('wt-motion');
+    window.setTimeout(function () { if (!top.classList.contains('wt-split')) top.classList.remove('wt-motion'); }, 3500);
+  })();
+  </script>
+  <a class="wt-skip" href="#main">Skip to content</a>
+
+  <!-- Shared shading for the drawn packaging. Not needed once real product photos are in place. -->
+  <svg class="wt-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="wt-g-glass" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#050201"/><stop offset=".1" stop-color="#2A160A"/><stop offset=".2" stop-color="#6A4424"/><stop offset=".3" stop-color="#2E190C"/><stop offset=".6" stop-color="#150A04"/><stop offset=".9" stop-color="#0A0502"/><stop offset="1" stop-color="#030100"/>
+      </linearGradient>
+      <linearGradient id="wt-g-ivory" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#D5C8B2"/><stop offset=".12" stop-color="#EFE7D8"/><stop offset=".3" stop-color="#FAF6EE"/><stop offset=".6" stop-color="#F4EEE2"/><stop offset=".88" stop-color="#E7DDCB"/><stop offset="1" stop-color="#CBBDA5"/>
+      </linearGradient>
+      <linearGradient id="wt-g-metal" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#8A6A49"/><stop offset=".18" stop-color="#D8C7A9"/><stop offset=".3" stop-color="#EFE3CD"/><stop offset=".5" stop-color="#BE9D7B"/><stop offset=".85" stop-color="#9A7A58"/><stop offset="1" stop-color="#6F5338"/>
+      </linearGradient>
+      <linearGradient id="wt-g-ink" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#050403"/><stop offset=".2" stop-color="#3B352D"/><stop offset=".36" stop-color="#14130F"/><stop offset="1" stop-color="#050403"/>
+      </linearGradient>
+      <linearGradient id="wt-g-curve" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#100802" stop-opacity=".24"/><stop offset=".14" stop-color="#100802" stop-opacity="0"/><stop offset=".8" stop-color="#100802" stop-opacity="0"/><stop offset="1" stop-color="#100802" stop-opacity=".28"/>
+      </linearGradient>
+      <radialGradient id="wt-g-glow">
+        <stop offset="0" stop-color="#D08A54" stop-opacity=".7"/><stop offset=".5" stop-color="#D08A54" stop-opacity=".28"/><stop offset="1" stop-color="#D08A54" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="wt-g-shadow">
+        <stop offset="0" stop-color="#100802" stop-opacity=".3"/><stop offset="1" stop-color="#100802" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <!-- BAR -->
+  <header class="wt-bar" id="wt-bar">
+    <div class="wt-bar__inner">
+      <a class="wt-bar__brand" href="#top" aria-label="Weller Trichology, back to top">
+        <img class="wt-bar__mark" src="assets/weller-monogram.png" width="400" height="286" alt="">
+        <img class="wt-bar__word" src="assets/weller-wordmark.png" width="1400" height="322" alt="Weller Trichology">
+      </a>
+      <nav class="wt-bar__links" aria-label="Main">
+        <a class="wt-navlink" href="#weller-way">The Weller Way™</a>
+        <a class="wt-navlink" href="#about">About Lisa</a>
+        <a class="wt-navlink" href="#shop">Order Your Tools</a>
+      </nav>
+      <button class="wt-navlink wt-bar__bag" type="button" data-open="wt-bag" data-bag-button>Bag (<span data-bag-count>0</span>)</button>
+      <a class="wt-btn wt-btn--primary wt-btn--sm wt-bar__cta" href="#book">Consultations</a>
+      <a class="wt-btn wt-btn--primary wt-btn--sm wt-bar__book" href="#book">Book</a>
+      <button class="wt-navlink wt-bar__menu" type="button" data-open="wt-menu">Menu</button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- OPENING: Lisa's own words, with her portrait shown as supplied -->
+    <section class="wt-hero" id="wt-hero" aria-labelledby="wt-hero-title">
+      <figure class="wt-hero__portrait" data-reveal="image" style="--wt-d:200ms">
+        <img src="assets/lisa-weller-portrait.webp" width="1128" height="1394" alt="Lisa Weller">
+      </figure>
+      <div class="wt-wrap wt-hero__inner">
+        <div class="wt-hero__text">
+          <p class="wt-label" data-reveal>Hair &amp; scalp assessments</p>
+          <h1 class="wt-hero__title" id="wt-hero-title" data-words style="--wt-d:120ms;--wt-step:95ms">
+            <span class="wt-row">Your Hair.</span>
+            <span class="wt-row">Your Baseline.</span>
+            <span class="wt-row">Your Plan.</span>
+          </h1>
+          <p class="wt-hero__lead" data-reveal style="--wt-d:700ms">Personalized care to help you achieve your healthiest hair.</p>
+          <div class="wt-hero__actions" data-reveal style="--wt-d:850ms">
+            <a class="wt-btn wt-btn--primary" href="sms:+12104261482">Text to book a consultation</a>
+            <a class="wt-link" href="https://login.meevo.com/twirlsalon/ob?locationId=103906&amp;serviceId=86db3990-bb71-43c3-a3bf-b4af0110e730" target="_blank" rel="noopener">Book online</a>
+          </div>
+          <p class="wt-fine wt-hero__place" data-reveal style="--wt-d:950ms">Inside Twirl Salon, San Antonio, Texas</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT A TRICHOLOGIST DOES: Lisa's answer, a word at a time -->
+    <section class="wt-section wt-band wt-what" id="trichologist" aria-labelledby="wt-what-title">
+      <div class="wt-wrap">
+        <h2 class="wt-what__q" id="wt-what-title" data-reveal>What does a trichologist do?</h2>
+        <p class="wt-what__text" data-words style="--wt-d:150ms;--wt-step:30ms">I’m Lisa Weller, an AMCA Certified Hair Loss Practitioner and Associate Trichologist. In a private consultation, we’ll talk about what you’ve noticed and take a magnified look at your scalp and hair to establish a baseline and decide what to focus on together.</p>
+      </div>
+    </section>
+
+    <!-- THE WELLER WAY: the five steps, in Lisa's order. Step five is Twirl Salon. -->
+    <section class="wt-section wt-way" id="weller-way" aria-labelledby="wt-way-title">
+      <div class="wt-wrap">
+        <h2 class="wt-display wt-xl" id="wt-way-title" data-words>The Weller Way™</h2>
+        <p class="wt-way__sub" data-reveal style="--wt-d:250ms">Five collaborative steps to hair wellness</p>
+        <ol class="wt-steps" id="wt-steps">
+          <li>
+            <span class="wt-steps__num" aria-hidden="true" data-reveal style="--wt-d:0ms">01</span>
+            <h3 data-words style="--wt-d:120ms;--wt-step:90ms">A Healthy <br>Scalp</h3>
+          </li>
+          <li>
+            <span class="wt-steps__num" aria-hidden="true" data-reveal style="--wt-d:140ms">02</span>
+            <h3 data-words style="--wt-d:260ms;--wt-step:90ms">Nutrient-Rich <br>Blood</h3>
+          </li>
+          <li>
+            <span class="wt-steps__num" aria-hidden="true" data-reveal style="--wt-d:280ms">03</span>
+            <h3 data-words style="--wt-d:400ms;--wt-step:90ms">Scalp <br>Circulation</h3>
+          </li>
+          <li>
+            <span class="wt-steps__num" aria-hidden="true" data-reveal style="--wt-d:420ms">04</span>
+            <h3 data-words style="--wt-d:540ms;--wt-step:90ms">Care at <br>the Origin</h3>
+          </li>
+          <li>
+            <span class="wt-steps__num" aria-hidden="true" data-reveal style="--wt-d:560ms">05</span>
+            <h3 data-words style="--wt-d:680ms;--wt-step:90ms">Care Beyond <br>the Scalp</h3>
+            <p data-reveal style="--wt-d:900ms">At <a href="https://www.twirlhair.com/" target="_blank" rel="noopener">Twirl Salon</a>, <a href="https://www.instagram.com/twirlsalon/" target="_blank" rel="noopener" aria-label="Twirl Salon on Instagram">@twirlsalon</a></p>
+          </li>
+        </ol>
+        <p class="wt-way__next" data-reveal><a class="wt-btn wt-btn--ivory" href="#book">Start with a consultation</a></p>
+      </div>
+    </section>
+
+    <!-- MEET LISA: her letter, word for word, with her own saying set large part way through -->
+    <section class="wt-section wt-about" id="about" aria-labelledby="wt-about-title">
+      <div class="wt-wrap">
+        <div class="wt-about__head">
+          <h2 class="wt-display wt-xl" id="wt-about-title" data-words>Meet Lisa Weller</h2>
+          <p class="wt-about__role" data-reveal style="--wt-d:300ms">Founder of Weller Trichology and Twirl Salon<br>AMCA Certified Hair Loss Practitioner<br>Associate Trichologist</p>
+        </div>
+        <div class="wt-about__letter">
+            <p class="wt-about__lede" data-reveal>For 27 years, I’ve helped women and men look and feel their best through their hair. My work has taken me from behind the chair at Twirl Salon in San Antonio to backstage with Chanel, Valentino, and Dolce &amp; Gabbana. I’ve styled some of the world’s most recognizable stars for the Oscars, Cannes, and the Met Gala.</p>
+            <p data-reveal>I spent those years learning how to care for hair once it grows beyond the scalp. I also learned that even people with a whole team helping them get ready for the red carpet can worry about changes in their hair. I knew how to make hair look fuller. Over time, I wanted to understand why it was thinning in the first place. When my own hair started changing, those questions became personal.</p>
+            <p data-reveal>That curiosity led me to study trichology, the science of hair and scalp health, and to open Weller Trichology inside Twirl Salon. I wanted women and men to have a private place to talk about what’s changing, ask the questions they may have been holding back, and leave with a plan.</p>
+        </div>
+        <blockquote class="wt-about__quote"><p data-words style="--wt-step:85ms">“Healthy hair is the prettiest hair.”</p></blockquote>
+        <div class="wt-about__letter">
+            <p data-reveal>I’ve always said healthy hair is the prettiest hair. Now I’d add that healthy hair begins long before it leaves the scalp. That’s the idea behind The Weller Way™, my five-step approach to caring for your hair and scalp. Step five is what I’ve spent 27 years doing at Twirl: caring for the hair you can see and touch every day.</p>
+            <p data-reveal>I want to help you feel good about your hair today and care for it for years to come. And if you’re worried about what’s changing, I want you to know there is hope.</p>
+            <p class="wt-about__sign" data-reveal>XO,<br>Lisa</p>
+            <p class="wt-about__more" data-reveal>Read more about my styling career at <a href="https://www.twirlhair.com/" target="_blank" rel="noopener">Twirl Salon</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOK: text or book online. Each appointment opens Lisa's own booking page at Twirl Salon. -->
+    <section class="wt-book" id="book" aria-labelledby="wt-book-title">
+      <div class="wt-wrap">
+        <h2 class="wt-display wt-xl" id="wt-book-title" data-words>Ready to begin?</h2>
+        <p class="wt-book__intro" data-reveal style="--wt-d:250ms">Book online, or text CONSULT to 210-426-1482 and I’ll reply with times.</p>
+        <div class="wt-book__actions" data-reveal style="--wt-d:380ms">
+          <a class="wt-btn wt-btn--primary" href="https://login.meevo.com/twirlsalon/ob?locationId=103906&amp;serviceId=86db3990-bb71-43c3-a3bf-b4af0110e730" target="_blank" rel="noopener">Book online</a>
+          <a class="wt-btn wt-btn--soft" href="sms:+12104261482?&amp;body=CONSULT">Text CONSULT</a>
+        </div>
+        <ul class="wt-appts" aria-label="Appointments">
+          <li data-reveal>
+            <h3>Trichology Informational Consult</h3>
+            <p>An introduction to trichology and The Weller Way™, in person or by phone. No scoping or paperwork.</p>
+            <a class="wt-link" href="https://login.meevo.com/twirlsalon/ob?locationId=103906&amp;serviceId=86db3990-bb71-43c3-a3bf-b4af0110e730" target="_blank" rel="noopener" aria-label="Book a Trichology Informational Consult online">Book online</a>
+          </li>
+          <li data-reveal style="--wt-d:140ms">
+            <h3>Weller Way <span class="wt-nb">In-depth</span> Assessment</h3>
+            <p>One hour with me. I take a magnified look at your scalp and hair, and you leave with your Weller Way™ plan.</p>
+            <a class="wt-link" href="https://login.meevo.com/twirlsalon/ob?locationId=103906&amp;serviceId=636c889c-5fae-41fc-96bf-b4af0115d835" target="_blank" rel="noopener" aria-label="Book a Weller Way In-depth Assessment online">Book online</a>
+          </li>
+          <li data-reveal style="--wt-d:280ms">
+            <h3>Laser Session</h3>
+            <p>Low-level laser therapy for the scalp. Step three of The Weller Way™, booked as a series.</p>
+            <a class="wt-link" href="https://login.meevo.com/twirlsalon/ob?locationId=103906&amp;serviceId=2dd31307-e554-49aa-9aac-b4d9010adb04" target="_blank" rel="noopener" aria-label="Book a Laser Session online">Book online</a>
+          </li>
+        </ul>
+        <dl class="wt-contact" data-reveal>
+          <div><dt>Clinic</dt><dd>Located inside Twirl Salon<br>118 Blue Star #2, San Antonio, Texas</dd><dd class="wt-contact__go"><a href="https://www.google.com/maps/search/?api=1&amp;query=Twirl+Salon%2C+118+Blue+Star+%232%2C+San+Antonio%2C+TX+78204" target="_blank" rel="noopener">Get directions</a></dd></div>
+          <div><dt>Telephone</dt><dd><a href="tel:+12104261482">210-426-1482</a></dd></div>
+          <div><dt>Email</dt><dd><a href="mailto:Wellertrichology@gmail.com">Wellertrichology@gmail.com</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- SHOP: five products on one shelf, drawn from the settings block in the script below -->
+    <section class="wt-section wt-shop" id="shop" aria-labelledby="wt-shop-title">
+      <div class="wt-wrap">
+        <div class="wt-shop__head">
+          <h2 class="wt-display wt-xl" id="wt-shop-title" data-words>Order Your Tools</h2>
+          <p class="wt-muted" data-reveal style="--wt-d:250ms">Shop the tools and products recommended for your hair and scalp routine.</p>
+        </div>
+        <div class="wt-shelf" id="wt-shelf" data-reveal role="tablist" aria-label="Tools and products"></div>
+        <noscript><p class="wt-muted">Please turn on JavaScript to see the tools and products.</p></noscript>
+        <div class="wt-pick" id="wt-pick" role="tabpanel" tabindex="0">
+          <div class="wt-pick__name">
+            <h3 id="wt-pick-name"></h3>
+            <p class="wt-pick__meta" id="wt-pick-size" hidden></p>
+          </div>
+          <div class="wt-pick__text">
+            <p id="wt-pick-summary"></p>
+            <p class="wt-pick__use" id="wt-pick-use"></p>
+          </div>
+          <div class="wt-pick__buy">
+            <div class="wt-stepper" role="group" aria-label="Quantity">
+              <button type="button" id="wt-pick-dec" aria-label="Decrease quantity">&minus;</button>
+              <output id="wt-pick-qty" aria-live="polite">1</output>
+              <button type="button" id="wt-pick-inc" aria-label="Increase quantity">+</button>
+            </div>
+            <button class="wt-btn wt-btn--primary wt-btn--block" type="button" id="wt-pick-add">Add to bag</button>
+            <p class="wt-fine">Not sure what suits you? Ask me at your consultation.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="wt-footer">
+    <div class="wt-wrap">
+      <div class="wt-center" data-reveal>
+        <p class="wt-footer__social"><a href="https://www.instagram.com/wellertrichology/" target="_blank" rel="noopener">Follow on Instagram <span>@wellertrichology</span></a></p>
+        <p class="wt-footer__line">Learn more and stay motivated on your journey to hair and scalp wellness, The Weller Way™.</p>
+      </div>
+      <div class="wt-footer__brand" id="wt-footer-brand" data-reveal>
+        <img class="wt-footer__mark" src="assets/weller-monogram-lg.webp" width="900" height="647" alt="" loading="lazy">
+        <img class="wt-footer__word" src="assets/weller-wordmark.png" width="1400" height="322" alt="Weller Trichology" loading="lazy">
+      </div>
+      <div class="wt-footer__row">
+        <nav class="wt-footer__nav" aria-label="Footer">
+          <a class="wt-navlink" href="#weller-way">The Weller Way™</a>
+          <a class="wt-navlink" href="#about">About Lisa</a>
+          <a class="wt-navlink" href="#book">Consultations</a>
+          <a class="wt-navlink" href="#shop">Order Your Tools</a>
+        </nav>
+        <!-- Shown only when the page runs on the Shopify store, where these policy pages exist -->
+        <p class="wt-footer__policies" data-shopify-only hidden>
+          <a class="wt-link" href="/policies/privacy-policy">Privacy</a>
+          <a class="wt-link" href="/policies/shipping-policy">Delivery</a>
+          <a class="wt-link" href="/policies/refund-policy">Returns</a>
+          <a class="wt-link" href="/policies/terms-of-service">Terms</a>
+        </p>
+        <p class="wt-fine">© 2026 Weller Trichology</p>
+      </div>
+      <p class="wt-footer__fine">My advice does not replace medical care. If you have a medical concern, please speak to your doctor.</p>
+    </div>
+  </footer>
+
+  <!-- MENU (small screens) -->
+  <dialog class="wt-drawer" id="wt-menu" aria-labelledby="wt-menu-title">
+    <div class="wt-drawer__head">
+      <h2 class="wt-drawer__title" id="wt-menu-title">Menu</h2>
+      <button class="wt-navlink" type="button" data-close>Close</button>
+    </div>
+    <div class="wt-drawer__body">
+      <ul class="wt-menu__list">
+        <li><a href="#weller-way">The Weller Way™</a></li>
+        <li><a href="#about">About Lisa</a></li>
+        <li><a href="#book">Consultations</a></li>
+        <li><a href="#shop">Order Your Tools</a></li>
+        <li><button type="button" data-open="wt-bag" data-bag-button>Bag (<span data-bag-count>0</span>)</button></li>
+      </ul>
+    </div>
+  </dialog>
+
+  <!-- BAG -->
+  <dialog class="wt-drawer" id="wt-bag" aria-labelledby="wt-bag-title">
+    <div class="wt-drawer__head">
+      <h2 class="wt-drawer__title" id="wt-bag-title">Your bag</h2>
+      <button class="wt-navlink" type="button" data-close>Close</button>
+    </div>
+    <div class="wt-drawer__body" id="wt-bag-lines"></div>
+    <div class="wt-drawer__foot" id="wt-bag-foot"></div>
+  </dialog>
+
+  <p class="wt-sr" id="wt-live" role="status" aria-live="polite"></p>
+</div>
+<script>
+(function () {
+  'use strict';
+
+  /* ==========================================================================
+     SHOPIFY SETTINGS
+     This is the only block to edit when connecting the page to the store.
+
+     domain     The store's myshopify.com address, for example
+                'weller-trichology.myshopify.com'. Leave empty when this page
+                runs inside the Shopify theme itself.
+     variantId  The numeric variant ID of each product in Shopify. With these in
+                place, "Check out" sends the bag straight to Shopify checkout
+                through a cart link: /cart/VARIANT:QTY,VARIANT:QTY
+     image      Product photo: a cut-out on a transparent ground. The photos
+                here sit on a common frame of 528 x 554 px with the product
+                standing on the lower edge, so the products line up on the
+                shelf at their true relative sizes. When empty, the page draws
+                the packaging itself.
+     size       Optional pack size shown under the name, for example '60 ml'.
+                Leave empty to show nothing.
+
+     Prices are not shown anywhere on this page. They appear at Shopify
+     checkout.
+     ========================================================================== */
+  var WT_STORE = {
+    domain: ''
+  };
+
+  var WT_PRODUCTS = [
+    {
+      id: 'scalp-revitalizer', variantId: '', image: 'assets/product-scalp-revitalizer.webp', size: '4 oz / 120 mL',
+      name: 'Scalp Revitalizer', vessel: 'bottle', label: ['Scalp', 'Revitalizer'],
+      summary: 'A natural formula for men and women in the early to mid stages of thinning, hair loss or damaged hair. It is rich in panthenol and cysteine, building blocks of keratin, with B vitamins and protein-building nutrients.',
+      use: 'Apply to the scalp as directed on the label. I\'ll show you how at your appointment.'
+    },
+    {
+      id: 'hair-complex-90-day', variantId: '', image: 'assets/product-hair-complex.webp', size: '180 tablets / 90-day supply',
+      name: 'Hair Complex 90 Day', vessel: 'canister', label: ['Hair Complex', '90 Day'],
+      summary: 'A daily hair supplement for people with allergies or sensitivities. It is shellfish-free and zinc-free, with gentle ingredients chosen to support healthy hair.',
+      use: 'Take daily as directed on the label. Please speak to me or your doctor before starting any supplement.'
+    },
+    {
+      id: 'growth-factor-plus', variantId: '', image: 'assets/product-growth-factor-pump.webp', size: '0.51 oz / 15 mL',
+      name: 'Growth Factor +', vessel: 'dropper', label: ['Growth', 'Factor +'],
+      summary: 'A non-drug formula for thinning hair, built on six growth factor proteins like those found in a healthy scalp. It also contains amino acids, B vitamins, zinc, iron, antioxidants and natural extracts.',
+      use: 'Apply to the scalp as directed on the label. I\'ll show you where and how often.'
+    },
+    {
+      id: 'boost-plus', variantId: '', image: 'assets/product-boost.webp', size: '3 oz / 90 mL',
+      name: 'Boost +', vessel: 'dropper', label: ['Boost +'],
+      summary: 'A scalp formula for men and women with medium to aggressive thinning. It combines saw palmetto extract and 11 DHT blockers with soothing aloe.',
+      use: 'Use as directed on the label, or as set out in your plan. It pairs well with Scalp Revitalizer.'
+    },
+    {
+      id: 'laser-cap-302', variantId: '', image: 'assets/product-laser-cap.webp', size: '',
+      name: '302 Laser Cap', vessel: 'cap', label: ['302 Laser Cap'],
+      summary: 'An FDA-cleared laser cap with 302 laser diodes for full scalp coverage. It is hands-free, runs on a portable power pack, and comes with a storage case, USB charger and one-year warranty.',
+      use: 'Wear for 30 minutes, two to three times a week, or as set out in your plan.'
+    }
+  ];
+
+  /* ---------- Helpers ---------- */
+  var ON_SHOPIFY = !!(window.Shopify && window.Shopify.shop);
+  var MONOGRAM = 'assets/weller-monogram.png';
+  var MAX_QTY = 10;
+  var REDUCED = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var root = document.getElementById('top');
+  var $ = function (sel, el) { return (el || document).querySelector(sel); };
+  var $$ = function (sel, el) { return Array.prototype.slice.call((el || document).querySelectorAll(sel)); };
+  var byId = {};
+  WT_PRODUCTS.forEach(function (p) { byId[p.id] = p; });
+
+  function esc(value) {
+    return String(value).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function announce(message) {
+    var live = $('#wt-live');
+    if (live) { live.textContent = ''; window.setTimeout(function () { live.textContent = message; }, 50); }
+  }
+
+  /* ---------- Drawn packaging (stands in for any product that has no photo) ---------- */
+  function vessel(p, detail, crop) {
+    var cx = 120;
+    function mono(x, y, w) {
+      return detail ? '<image href="' + MONOGRAM + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + (w * 0.715).toFixed(1) + '"/>' : '';
+    }
+    function name(y, size, gap) {
+      if (!detail) return '';
+      return p.label.map(function (line, i) {
+        return '<text x="' + cx + '" y="' + (y + i * gap) + '" text-anchor="middle" font-family="\'Cormorant Garamond\',Garamond,serif" font-weight="600" font-size="' + size + '" fill="#14130F">' + esc(line) + '</text>';
+      }).join('');
+    }
+    function caps(y) {
+      return detail && p.size ? '<text x="' + cx + '" y="' + y + '" text-anchor="middle" font-family="Jost,sans-serif" font-weight="500" font-size="5.6" letter-spacing="1.3" fill="#5F4A32">' + esc(p.size.toUpperCase()) + '</text>' : '';
+    }
+    function rule(y) {
+      return detail ? '<line x1="100" y1="' + y + '" x2="140" y2="' + y + '" stroke="#C9BEAD" stroke-width=".7"/>' : '';
+    }
+    function shadow(rx) {
+      return '<ellipse cx="120" cy="273" rx="' + rx + '" ry="5.5" fill="url(#wt-g-shadow)"/>';
+    }
+    var art = '';
+    switch (p.vessel) {
+      case 'pump':
+        art = shadow(64) +
+          '<rect x="66" y="42" width="40" height="8" rx="3" fill="#14130F"/>' +
+          '<rect x="66" y="42" width="9" height="15" rx="2.5" fill="#14130F"/>' +
+          '<rect x="97" y="40" width="46" height="15" rx="3" fill="url(#wt-g-ink)"/>' +
+          '<rect x="116" y="55" width="8" height="24" fill="url(#wt-g-metal)"/>' +
+          '<rect x="101" y="78" width="38" height="17" rx="2" fill="url(#wt-g-ink)"/>' +
+          '<rect x="107" y="95" width="26" height="10" fill="url(#wt-g-glass)"/>' +
+          '<path d="M72 128c0-15 13-24 30-24h36c17 0 30 9 30 24v132c0 7-5 12-12 12H84c-7 0-12-5-12-12z" fill="url(#wt-g-glass)"/>' +
+          '<rect x="80" y="116" width="4" height="148" rx="2" fill="#fff" opacity=".13"/>' +
+          '<rect x="72" y="150" width="96" height="94" fill="#F4EEE2"/>' +
+          mono(97, 161, 46) + name(213, 13.5, 13.5) + caps(238) +
+          '<rect x="72" y="150" width="96" height="94" fill="url(#wt-g-curve)"/>';
+        break;
+      case 'bottle':
+        art = shadow(62) +
+          '<rect x="90" y="58" width="60" height="35" rx="2.5" fill="url(#wt-g-metal)"/>' +
+          '<rect x="90" y="84" width="60" height="1" fill="#100802" opacity=".18"/>' +
+          '<path d="M76 116c0-14 10-24 26-24h36c16 0 26 10 26 24v144c0 7-5 12-12 12H88c-7 0-12-5-12-12z" fill="url(#wt-g-ivory)" stroke="#C9BEAD" stroke-width=".8"/>' +
+          mono(97, 150, 46) + rule(196) + name(214, 13.5, 13.5) + caps(240);
+        break;
+      case 'jar':
+        art = shadow(72) +
+          '<rect x="56" y="150" width="128" height="33" rx="3" fill="url(#wt-g-metal)"/>' +
+          '<rect x="56" y="174" width="128" height="1" fill="#100802" opacity=".2"/>' +
+          '<path d="M61 182h118v78c0 7-5 12-12 12H73c-7 0-12-5-12-12z" fill="url(#wt-g-glass)"/>' +
+          '<rect x="61" y="190" width="118" height="68" fill="#F4EEE2"/>' +
+          mono(100, 195, 40) + name(238.5, 12.5, 12) + caps(250) +
+          '<rect x="61" y="190" width="118" height="68" fill="url(#wt-g-curve)"/>';
+        break;
+      case 'dropper':
+        art = shadow(48) +
+          '<rect x="109" y="84" width="22" height="46" rx="11" fill="url(#wt-g-ink)"/>' +
+          '<rect x="102" y="126" width="36" height="22" rx="2" fill="url(#wt-g-metal)"/>' +
+          '<rect x="102" y="140" width="36" height="1" fill="#100802" opacity=".2"/>' +
+          '<rect x="108" y="148" width="24" height="11" fill="url(#wt-g-glass)"/>' +
+          '<path d="M82 180c0-13 9-22 24-22h28c15 0 24 9 24 22v80c0 7-5 12-12 12H94c-7 0-12-5-12-12z" fill="url(#wt-g-glass)"/>' +
+          '<rect x="89" y="168" width="3.5" height="96" rx="1.75" fill="#fff" opacity=".13"/>' +
+          '<rect x="82" y="186" width="76" height="72" fill="#F4EEE2"/>' +
+          mono(100, 191, 40) + name(233, 11.5, 11.5) + caps(254) +
+          '<rect x="82" y="186" width="76" height="72" fill="url(#wt-g-curve)"/>';
+        break;
+      case 'cap':
+        art = shadow(90) +
+          '<ellipse cx="136" cy="267" rx="64" ry="9" fill="url(#wt-g-glow)"/>' +
+          '<path d="M80 247C56 244 31 251 17 264c-2 3-1 6 3 6 24-5 48-7 74-7z" fill="#0B0A08"/>' +
+          '<path d="M79 248C56 246 33 252 19 264" fill="none" stroke="#F4EEE2" stroke-opacity=".16" stroke-width=".9"/>' +
+          '<path d="M74 262c0-50 26-84 62-84s60 34 60 84z" fill="url(#wt-g-ink)"/>' +
+          '<path d="M136 178c-21 19-29 50-29 84M136 178c20 19 28 50 28 84" fill="none" stroke="#F4EEE2" stroke-opacity=".13" stroke-width=".9"/>' +
+          '<path d="M74 262c0-3 0-6 1-9h120c1 3 1 6 1 9z" fill="#050403"/>' +
+          '<path d="M75 253h120" stroke="#BE9D7B" stroke-opacity=".55" stroke-width=".8"/>' +
+          '<path d="M76 262h118" stroke="#D08A54" stroke-opacity=".75" stroke-width="1.2"/>' +
+          '<ellipse cx="136" cy="178" rx="6.5" ry="2.6" fill="#2A2620"/>' +
+          '<path d="M90 234c4-22 15-38 30-46" fill="none" stroke="#F4EEE2" stroke-opacity=".1" stroke-width="5" stroke-linecap="round"/>';
+        break;
+      default: /* canister */
+        art = shadow(62) +
+          '<rect x="66" y="122" width="108" height="35" rx="3" fill="url(#wt-g-ink)"/>' +
+          '<rect x="66" y="148" width="108" height="1" fill="#F4EEE2" opacity=".14"/>' +
+          '<path d="M71 156h98v104c0 7-5 12-12 12H83c-7 0-12-5-12-12z" fill="url(#wt-g-ivory)" stroke="#C9BEAD" stroke-width=".8"/>' +
+          mono(97, 170, 46) + rule(213) + name(229, 13.5, 13.5) + caps(256);
+    }
+    /* crop: the frame ends at the foot of the vessel, so it stands on the shelf line */
+    return '<svg viewBox="' + (crop ? '0 22 240 252' : '0 0 240 300') + '" aria-hidden="true" focusable="false">' + art + '</svg>';
+  }
+  function picture(p, detail, crop) {
+    return p.image
+      ? '<img src="' + esc(p.image) + '" alt="" width="528" height="554" loading="lazy">'
+      : vessel(p, detail, crop);
+  }
+
+  /* ---------- Shop: the shelf and the chosen product ---------- */
+  var shelf = $('#wt-shelf');
+  var pickPanel = $('#wt-pick');
+  var pickedId = WT_PRODUCTS[0].id;
+  var pickQty = 1;
+
+  function renderShelf() {
+    if (!shelf) return;
+    shelf.innerHTML = WT_PRODUCTS.map(function (p, i) {
+      return '<button class="wt-shelf__item" type="button" role="tab" id="wt-tab-' + p.id + '" aria-controls="wt-pick" aria-selected="' + (i === 0) + '" tabindex="' + (i === 0 ? 0 : -1) + '" data-pick="' + p.id + '" aria-label="' + esc(p.name) + '">' +
+        '<span class="wt-shelf__art">' + picture(p, true, true) + '</span>' +
+        '<span class="wt-shelf__label">' + esc(p.name) + '</span>' +
+      '</button>';
+    }).join('');
+  }
+  function fillPick() {
+    var p = byId[pickedId];
+    $('#wt-pick-name').textContent = p.name;
+    $('#wt-pick-size').textContent = p.size || '';
+    $('#wt-pick-size').hidden = !p.size;
+    $('#wt-pick-summary').textContent = p.summary;
+    $('#wt-pick-use').textContent = p.use;
+    $('#wt-pick-qty').textContent = pickQty;
+    pickPanel.setAttribute('aria-labelledby', 'wt-tab-' + p.id);
+  }
+  function pick(id, moveFocus) {
+    if (!byId[id]) return;
+    var changed = id !== pickedId;
+    pickedId = id;
+    pickQty = 1;
+    $$('.wt-shelf__item', shelf).forEach(function (tab) {
+      var on = tab.getAttribute('data-pick') === id;
+      tab.setAttribute('aria-selected', on);
+      tab.tabIndex = on ? 0 : -1;
+      if (on && moveFocus) tab.focus();
+      if (on && tab.scrollIntoView && shelf.scrollWidth > shelf.clientWidth + 4) {
+        tab.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'nearest', inline: 'center' });
+      }
+    });
+    if (changed && !REDUCED) {
+      pickPanel.classList.add('is-swapping');
+      window.setTimeout(function () { fillPick(); pickPanel.classList.remove('is-swapping'); }, 180);
+    } else {
+      fillPick();
+    }
+  }
+  if (shelf) {
+    shelf.addEventListener('keydown', function (e) {
+      var step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      e.preventDefault();
+      var ids = WT_PRODUCTS.map(function (p) { return p.id; });
+      var next = (ids.indexOf(pickedId) + step + ids.length) % ids.length;
+      pick(ids[next], true);
+    });
+  }
+  $('#wt-pick-dec').addEventListener('click', function () { pickQty = Math.max(1, pickQty - 1); $('#wt-pick-qty').textContent = pickQty; });
+  $('#wt-pick-inc').addEventListener('click', function () { pickQty = Math.min(MAX_QTY, pickQty + 1); $('#wt-pick-qty').textContent = pickQty; });
+  $('#wt-pick-add').addEventListener('click', function () { addToBag(pickedId, pickQty); });
+
+  /* ---------- Bag ---------- */
+  var BAG_KEY = 'wt-bag-v1';
+  var bag = loadBag();
+
+  function loadBag() {
+    try {
+      var raw = JSON.parse(window.localStorage.getItem(BAG_KEY) || '[]');
+      if (!Array.isArray(raw)) return [];
+      return raw.filter(function (l) { return l && byId[l.id] && l.qty > 0; })
+        .map(function (l) { return { id: l.id, qty: Math.min(MAX_QTY, Math.floor(l.qty)) }; });
+    } catch (err) { return []; }
+  }
+  function saveBag() {
+    try { window.localStorage.setItem(BAG_KEY, JSON.stringify(bag)); } catch (err) { /* storage is a convenience only */ }
+  }
+  function bagCount() { return bag.reduce(function (n, l) { return n + l.qty; }, 0); }
+
+  /* Shopify cart link. Returns null until the store is connected. */
+  function checkoutUrl() {
+    if (!bag.length) return null;
+    var parts = [];
+    for (var i = 0; i < bag.length; i++) {
+      var variant = String(byId[bag[i].id].variantId || '').trim();
+      if (!/^\d+$/.test(variant)) return null;
+      parts.push(variant + ':' + bag[i].qty);
+    }
+    var domain = String(WT_STORE.domain || '').trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
+    if (!ON_SHOPIFY && !domain) return null;
+    return (ON_SHOPIFY ? '' : 'https://' + domain) + '/cart/' + parts.join(',');
+  }
+
+  function renderBag() {
+    var count = bagCount();
+    $$('[data-bag-count]').forEach(function (el) { el.textContent = count; });
+    $$('[data-bag-button]').forEach(function (el) {
+      el.setAttribute('aria-label', 'Open bag, ' + count + (count === 1 ? ' item' : ' items'));
+    });
+
+    var lines = $('#wt-bag-lines');
+    var foot = $('#wt-bag-foot');
+    if (!lines || !foot) return;
+
+    if (!bag.length) {
+      lines.innerHTML = '<div class="wt-bag__empty"><p>Your bag is empty.</p><a class="wt-link" href="#shop">Browse the tools</a></div>';
+      foot.innerHTML = '';
+      return;
+    }
+
+    lines.innerHTML = '<ul>' + bag.map(function (l) {
+      var p = byId[l.id];
+      return '<li class="wt-line-item">' +
+        '<div class="wt-line-item__thumb">' + picture(p, false, false) + '</div>' +
+        '<div class="wt-line-item__info">' +
+          '<p class="wt-line-item__name">' + esc(p.name) + '</p>' +
+          (p.size ? '<p class="wt-line-item__meta">' + esc(p.size) + '</p>' : '') +
+          '<div class="wt-line-item__row">' +
+            '<div class="wt-stepper" role="group" aria-label="Quantity of ' + esc(p.name) + '">' +
+              '<button type="button" data-dec="' + p.id + '" aria-label="Decrease quantity of ' + esc(p.name) + '">&minus;</button>' +
+              '<output>' + l.qty + '</output>' +
+              '<button type="button" data-inc="' + p.id + '" aria-label="Increase quantity of ' + esc(p.name) + '">+</button>' +
+            '</div>' +
+            '<button class="wt-link" type="button" data-remove="' + p.id + '" aria-label="Remove ' + esc(p.name) + '">Remove</button>' +
+          '</div>' +
+        '</div>' +
+      '</li>';
+    }).join('') + '</ul>';
+
+    var url = checkoutUrl();
+    foot.innerHTML =
+      '<p class="wt-fine">Prices, delivery and taxes are shown at checkout.</p>' +
+      (url
+        ? '<a class="wt-btn wt-btn--primary wt-btn--block" href="' + esc(url) + '">Check out</a>'
+        : '<button class="wt-btn wt-btn--primary wt-btn--block" type="button" data-preview-checkout>Check out</button>' +
+          '<p class="wt-note" id="wt-checkout-note" role="status">Preview: checkout opens in Shopify once the store is connected.</p>');
+  }
+
+  function lineQty(id) {
+    var line = bag.filter(function (l) { return l.id === id; })[0];
+    return line ? line.qty : 0;
+  }
+  function setQty(id, qty) {
+    var line = bag.filter(function (l) { return l.id === id; })[0];
+    if (qty <= 0) {
+      bag = bag.filter(function (l) { return l.id !== id; });
+    } else if (line) {
+      line.qty = Math.min(MAX_QTY, qty);
+    } else {
+      bag.push({ id: id, qty: Math.min(MAX_QTY, qty) });
+    }
+    saveBag();
+    renderBag();
+  }
+  function addToBag(id, qty) {
+    if (!byId[id]) return;
+    setQty(id, lineQty(id) + (qty || 1));
+    announce(byId[id].name + ' added to your bag.');
+    openDialog('wt-bag');
+  }
+
+  /* ---------- Dialogs ---------- */
+  function closeDialogs() {
+    $$('dialog[open]').forEach(function (d) { d.close(); });
+  }
+  function openDialog(id) {
+    var dialog = document.getElementById(id);
+    if (!dialog) return;
+    closeDialogs();
+    if (typeof dialog.showModal === 'function') { dialog.showModal(); } else { dialog.setAttribute('open', ''); }
+  }
+  $$('dialog').forEach(function (dialog) {
+    dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+  });
+
+  /* ---------- Clicks ---------- */
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest ? e.target.closest('[data-open],[data-close],[data-pick],[data-inc],[data-dec],[data-remove],[data-preview-checkout],a[href^="#"]') : null;
+    if (!el) return;
+
+    if (el.hasAttribute('data-open')) { openDialog(el.getAttribute('data-open')); return; }
+    if (el.hasAttribute('data-close')) { var d = el.closest('dialog'); if (d) d.close(); return; }
+    if (el.hasAttribute('data-pick')) { pick(el.getAttribute('data-pick'), false); return; }
+    if (el.hasAttribute('data-inc')) { var a = el.getAttribute('data-inc'); setQty(a, lineQty(a) + 1); return; }
+    if (el.hasAttribute('data-dec')) { var b = el.getAttribute('data-dec'); setQty(b, lineQty(b) - 1); return; }
+    if (el.hasAttribute('data-remove')) {
+      var r = el.getAttribute('data-remove');
+      setQty(r, 0);
+      announce(byId[r].name + ' removed from your bag.');
+      return;
+    }
+    if (el.hasAttribute('data-preview-checkout')) {
+      var note = $('#wt-checkout-note');
+      if (note) {
+        note.classList.add('is-active');
+        note.textContent = 'This is a preview, so there is nothing to pay. Checkout opens in Shopify once the store address and variant IDs are added to the settings in the page script.';
+      }
+      return;
+    }
+
+    /* In-page links: scroll to the section and move focus there */
+    var hash = el.getAttribute('href');
+    var target = hash && hash.length > 1 ? document.getElementById(hash.slice(1)) : null;
+    if (!target) return;
+    e.preventDefault();
+    closeDialogs();
+    target.scrollIntoView({ behavior: REDUCED ? 'auto' : 'smooth', block: 'start' });
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+  });
+
+  if (ON_SHOPIFY) {
+    $$('[data-shopify-only]').forEach(function (el) { el.hidden = false; });
+  }
+
+  /* ---------- Buttons: the highlight inside a button follows the cursor across it ---------- */
+  function initButtons() {
+    document.addEventListener('pointermove', function (e) {
+      var button = e.target && e.target.closest ? e.target.closest('.wt-btn') : null;
+      if (!button) return;
+      var box = button.getBoundingClientRect();
+      if (box.width) button.style.setProperty('--wt-mx', ((e.clientX - box.left) / box.width * 100).toFixed(1) + '%');
+    }, { passive: true });
+  }
+
+  /* ---------- Motion: text comes into focus as it is scrolled into view ----------
+     Blocks marked data-reveal arrive whole. Headings and statements marked data-words are split
+     into words here, so each word can arrive a beat after the one before it. */
+  function splitWords(el) {
+    var walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT, null);
+    var nodes = [];
+    var count = 0;
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      if (!node.nodeValue.trim()) return;
+      var frag = document.createDocumentFragment();
+      node.nodeValue.split(/(\s+)/).forEach(function (part) {
+        if (!part) return;
+        if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(' ')); return; }
+        var word = document.createElement('span');
+        word.className = 'wt-w';
+        word.style.setProperty('--wt-i', count++);
+        word.textContent = part;
+        frag.appendChild(word);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+  }
+  function initReveal() {
+    if (!root.classList.contains('wt-motion')) return;
+    $$('[data-words]', root).forEach(splitWords);
+    root.classList.add('wt-split');
+    var seen = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        /* still below the window: wait. In view, or already scrolled past: show it. */
+        if (!entry.isIntersecting && entry.boundingClientRect.top > 0) return;
+        entry.target.classList.add('is-in');
+        seen.unobserve(entry.target);
+      });
+    }, { rootMargin: '0px 0px -9% 0px', threshold: 0.01 });
+    $$('[data-reveal],[data-words]', root).forEach(function (el) { seen.observe(el); });
+  }
+
+  renderShelf();
+  fillPick();
+  renderBag();
+  initButtons();
+  initReveal();
+})();
+</script>
+</body>
+</html>
