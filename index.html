@@ -135,9 +135,9 @@ body{margin:0;background:var(--wt-ivory)}
    into the ivory. On a wide screen, where there is page beyond it on the right, the wall behind her carries on
    to the edge of the window. No colour work has been done to the photograph. */
 .wt-hero__portrait{position:absolute;top:0;height:100%;right:max(0px,calc((100vw - var(--wt-max))/2));aspect-ratio:1128 / 1394;max-width:46vw;margin:0}
-.wt-hero__portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20%);mask-image:linear-gradient(90deg,transparent 0,#000 20%)}
+.wt-hero__portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 0;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 14%);mask-image:linear-gradient(90deg,transparent 0,#000 14%)}
 /* the wall: the colours measured down the photograph's own right edge, top to bottom, so the join does not show */
-.wt-hero__portrait::after{content:"";position:absolute;top:0;bottom:0;left:calc(100% - 1px);width:100vw;background:linear-gradient(180deg,#E8DFDE 0%,#EBE3E0 8.33%,#EBE3E2 16.67%,#EBE4E4 25%,#EBE3E3 33.33%,#ECE4E4 41.67%,#EBE4E5 50%,#ECE5E6 58.33%,#EBE4E5 66.67%,#EBE5E5 75%,#ECE6E6 83.33%,#ECE5E6 91.67%,#EBE3E4 100%)}
+.wt-hero__portrait::after{content:"";position:absolute;top:0;bottom:0;left:calc(100% - 1px);width:100vw;background:linear-gradient(180deg,#E7E1E1 0%,#E7E1E2 8.33%,#E8E3E4 16.67%,#E9E3E7 25%,#E9E3E7 33.33%,#E7E2E6 41.67%,#E8E2E6 50%,#E7E2E6 58.33%,#E7E2E6 66.67%,#E7E2E6 75%,#E8E2E6 83.33%,#E7E2E6 91.67%,#E6E1E5 100%)}
 
 /* ---------- Sections ---------- */
 .wt-section{position:relative;padding-block:var(--wt-section);scroll-margin-top:var(--wt-bar-h)}
@@ -279,7 +279,7 @@ body{margin:0;background:var(--wt-ivory)}
   /* on a phone the photograph follows the words, edge to edge, and melts into the page at its top */
   .wt-hero__portrait{position:static;order:2;width:100%;height:auto;max-width:none;aspect-ratio:auto;margin-top:30px}
   .wt-hero__portrait::after{display:none}
-  .wt-hero__portrait img{height:auto;aspect-ratio:4 / 5;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 7%);mask-image:linear-gradient(180deg,transparent 0,#000 7%)}
+  .wt-hero__portrait img{height:auto;aspect-ratio:4 / 5;object-position:50% 0;-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 2.6%);mask-image:linear-gradient(180deg,transparent 0,#000 2.6%)}
   .wt-hero__title{font-size:clamp(3rem,14.5vw,5.5rem)}
   .wt-appts,.wt-contact{grid-template-columns:1fr}
   /* on a phone the five steps become one short list, still seen in a single look */
@@ -379,7 +379,7 @@ body{margin:0;background:var(--wt-ivory)}
     <!-- OPENING: Lisa's own words, with her portrait shown as supplied -->
     <section class="wt-hero" id="wt-hero" aria-labelledby="wt-hero-title">
       <figure class="wt-hero__portrait" data-reveal="image" style="--wt-d:200ms">
-        <img src="assets/lisa-weller-portrait.webp" width="1128" height="1394" alt="Lisa Weller">
+        <img src="assets/lisa-weller-headshot.webp" width="1128" height="1394" alt="Lisa Weller">
       </figure>
       <div class="wt-wrap wt-hero__inner">
         <div class="wt-hero__text">
