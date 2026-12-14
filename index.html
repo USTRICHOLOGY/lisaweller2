@@ -149,6 +149,16 @@ body{margin:0;background:var(--wt-ivory)}
 .wt-what__q{font-size:.8125rem;font-weight:500;letter-spacing:.2em;text-transform:uppercase;line-height:1.6;color:var(--wt-copper)}
 .wt-what__text{max-width:21.5em;margin:clamp(22px,2.6vw,36px) auto 0;font-family:var(--wt-display);font-weight:500;font-size:clamp(1.625rem,3vw,2.75rem);line-height:1.24;letter-spacing:-.008em}
 
+/* Photographs: Lisa's own, shown whole and as supplied. No frame, no shape, no colour work.
+   They sit apart from one another, each beside or beneath the words it belongs to. */
+.wt-photo{margin:0}
+.wt-what__photo{max-width:900px;margin:clamp(48px,6.2vw,96px) auto 0}
+.wt-photo img{display:block;width:100%;height:auto}
+/* a photograph and a few words side by side: the words on the left, the photograph on the right, as in the opening */
+.wt-duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;column-gap:clamp(28px,5vw,80px);max-width:1080px;margin-inline:auto}
+.wt-duo > .wt-photo{grid-column:2;grid-row:1;justify-self:center;width:100%;max-width:460px}
+.wt-duo > :not(.wt-photo){grid-column:1;grid-row:1}
+
 /* The Weller Way: the one dark passage. The five steps stand side by side, so all of them are seen at once. */
 .wt-way{padding-block:clamp(88px,11vw,168px);background:var(--wt-evening);color:var(--wt-ivory);text-align:center}
 .wt-way__next{margin-top:clamp(64px,8vw,120px)}
@@ -169,6 +179,8 @@ body{margin:0;background:var(--wt-ivory)}
 .wt-about__head + .wt-about__letter{margin-top:clamp(40px,5vw,72px)}
 .wt-about__lede{font-family:var(--wt-display);font-size:clamp(1.5rem,2.2vw,2rem);line-height:1.32}
 .wt-about__quote{max-width:13em;margin:clamp(56px,7.4vw,112px) auto;font-family:var(--wt-display);font-weight:500;font-size:clamp(2.25rem,5.6vw,5rem);line-height:1.04;letter-spacing:-.014em;color:var(--wt-copper);text-wrap:balance}
+.wt-about__moment{margin-block:clamp(56px,7.4vw,112px)}
+.wt-about__moment .wt-about__quote{max-width:none;margin:0;font-size:clamp(2.25rem,4.7vw,4.25rem)}
 .wt-about__sign{margin-top:14px;font-family:var(--wt-display);font-size:clamp(2rem,3vw,2.75rem);line-height:1.05}
 .wt-about__more{margin-top:6px;color:var(--wt-tagline)}
 .wt-about__more a{display:inline-block;padding-block:10px;margin-block:-10px;color:var(--wt-copper);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
@@ -304,6 +316,9 @@ body{margin:0;background:var(--wt-ivory)}
 }
 @media (max-width:759px){
   .wt-appts,.wt-contact{grid-template-columns:1fr}
+  .wt-duo{grid-template-columns:1fr;row-gap:clamp(32px,7vw,48px)}
+  .wt-duo > .wt-photo,.wt-duo > :not(.wt-photo){grid-column:1;grid-row:auto}
+  .wt-duo > .wt-photo{max-width:440px}
 }
 @media (max-width:699px){
   .wt-shelf{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:42%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:calc(var(--wt-gutter)*-1);padding-inline:var(--wt-gutter)}
@@ -434,6 +449,9 @@ body{margin:0;background:var(--wt-ivory)}
       <div class="wt-wrap">
         <h2 class="wt-what__q" id="wt-what-title" data-reveal>What does a trichologist do?</h2>
         <p class="wt-what__text" data-words style="--wt-d:150ms;--wt-step:30ms">I’m Lisa Weller, an AMCA Certified Hair Loss Practitioner and Associate Trichologist. In a private consultation, we’ll talk about what you’ve noticed and take a magnified look at your scalp and hair to establish a baseline and decide what to focus on together.</p>
+        <figure class="wt-photo wt-what__photo" data-reveal="image">
+          <img src="assets/lisa-weller-scalp-scope.webp" srcset="assets/lisa-weller-scalp-scope-900.webp 900w, assets/lisa-weller-scalp-scope.webp 1403w" sizes="(max-width: 1028px) calc(100vw - 40px), 900px" width="1403" height="1121" alt="Lisa Weller holds a handheld scope to a client’s hairline. A screen beside them shows the magnified scalp." loading="lazy" decoding="async">
+        </figure>
       </div>
     </section>
 
@@ -482,7 +500,12 @@ body{margin:0;background:var(--wt-ivory)}
             <p data-reveal>That curiosity led me to study trichology, the science of hair and scalp health, and to open Weller Trichology inside Twirl Salon. I wanted women and men to have a private place to talk about what’s changing, ask the questions they may have been holding back, and leave with a plan.</p>
             <p data-reveal>Trichology also brought me back to where I started. Before I became a cosmetologist, I earned a Bachelor of Science in Nutrition from Texas A&amp;M. That degree, together with my years in the hair industry, is the combination I bring to every client.</p>
         </div>
-        <blockquote class="wt-about__quote"><p data-words style="--wt-step:85ms">“Healthy hair is the prettiest hair.”</p></blockquote>
+        <div class="wt-duo wt-about__moment">
+          <figure class="wt-photo" data-reveal="image">
+            <img src="assets/lisa-weller-scope-closeup.webp" srcset="assets/lisa-weller-scope-closeup-640.webp 640w, assets/lisa-weller-scope-closeup.webp 1060w" sizes="(max-width: 759px) min(calc(100vw - 40px), 440px), 460px" width="1060" height="1484" alt="A close view of Lisa Weller placing the scope on a client’s parting." loading="lazy" decoding="async">
+          </figure>
+          <blockquote class="wt-about__quote"><p data-words style="--wt-step:85ms">“Healthy hair is the prettiest hair.”</p></blockquote>
+        </div>
         <div class="wt-about__letter">
             <p data-reveal>I’ve always said healthy hair is the prettiest hair. Now I’d add that healthy hair begins long before it leaves the scalp. That’s the idea behind The Weller Way™, my five-step approach to caring for your hair and scalp. Step five is what I’ve spent 27 years doing at Twirl: caring for the hair you can see and touch every day.</p>
             <p data-reveal>I want to help you feel good about your hair today and care for it for years to come. And if you’re worried about what’s changing, I want you to know there is hope.</p>
@@ -495,11 +518,18 @@ body{margin:0;background:var(--wt-ivory)}
     <!-- BOOK: text or book online. Each appointment opens Lisa's own booking page at Twirl Salon. -->
     <section class="wt-book" id="book" aria-labelledby="wt-book-title">
       <div class="wt-wrap">
-        <h2 class="wt-display wt-xl" id="wt-book-title" data-words>Ready to begin?</h2>
-        <p class="wt-book__intro" data-reveal style="--wt-d:250ms">Book online, or text CONSULT to 210-426-1482 and I’ll reply with times.</p>
-        <div class="wt-book__actions" data-reveal style="--wt-d:380ms">
-          <a class="wt-btn wt-btn--primary" href="https://login.meevo.com/twirlsalon/ob?locationId=103906&amp;serviceId=86db3990-bb71-43c3-a3bf-b4af0110e730" target="_blank" rel="noopener">Book online</a>
-          <a class="wt-btn wt-btn--soft" href="sms:+12104261482?&amp;body=CONSULT">Text CONSULT</a>
+        <div class="wt-duo wt-book__top">
+          <div class="wt-book__head">
+            <h2 class="wt-display wt-xl" id="wt-book-title" data-words>Ready to begin?</h2>
+            <p class="wt-book__intro" data-reveal style="--wt-d:250ms">Book online, or text CONSULT to 210-426-1482 and I’ll reply with times.</p>
+            <div class="wt-book__actions" data-reveal style="--wt-d:380ms">
+              <a class="wt-btn wt-btn--primary" href="https://login.meevo.com/twirlsalon/ob?locationId=103906&amp;serviceId=86db3990-bb71-43c3-a3bf-b4af0110e730" target="_blank" rel="noopener">Book online</a>
+              <a class="wt-btn wt-btn--soft" href="sms:+12104261482?&amp;body=CONSULT">Text CONSULT</a>
+            </div>
+          </div>
+          <figure class="wt-photo" data-reveal="image" style="--wt-d:150ms">
+            <img src="assets/lisa-weller-consultation.webp" srcset="assets/lisa-weller-consultation-640.webp 640w, assets/lisa-weller-consultation.webp 1060w" sizes="(max-width: 759px) min(calc(100vw - 40px), 440px), 460px" width="1060" height="1484" alt="Lisa Weller points to a magnified view of the scalp on a screen as she talks it through with a client." loading="lazy" decoding="async">
+          </figure>
         </div>
         <ul class="wt-appts" aria-label="Appointments">
           <li data-reveal>

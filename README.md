@@ -5,20 +5,20 @@ One-page site for Weller Trichology (Lisa Weller, inside Twirl Salon, San Antoni
 ## What is here
 
 - `index.html`: the whole page (markup, styles and script in one file).
-- `assets/`: the logo files, Lisa's portrait and the five product photos.
+- `assets/`: the logo files, Lisa's portrait, her three consultation photos and the five product photos.
 
 Nothing needs building: open `index.html`, or serve the folder with any static host.
 
 ## How the page is put together
 
 - Opening: Lisa's headline and portrait, with "Text to book a consultation" and "Book online".
-- What does a trichologist do?
+- What does a trichologist do? Lisa's answer, with a photo of her using the scope beneath it.
 - The Weller Way: the five steps, side by side. Step five links to Twirl Salon.
-- Meet Lisa Weller: her letter.
-- Ready to begin?: the three appointments, each linked to its booking page at Twirl Salon (Meevo), plus address, phone and email.
+- Meet Lisa Weller: her letter, with her saying and a close-up photo part way through.
+- Ready to begin?: a photo of Lisa with a client, then the three appointments, each linked to its booking page at Twirl Salon (Meevo), plus address, phone and email.
 - Order Your Tools: the five products, with a bag that hands over to Shopify checkout.
 
-Text comes into focus as it is scrolled into view. This is switched off for visitors who ask for reduced motion.
+The photos are shown whole and as supplied, with no colour work. Text and photos come into focus as they are scrolled into view. This is switched off for visitors who ask for reduced motion.
 
 ## Connecting the store
 
